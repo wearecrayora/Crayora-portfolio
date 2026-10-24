@@ -54,7 +54,7 @@ export function Marquee() {
     <div ref={root} className="overflow-hidden py-6">
       <div className="glass relative -mx-[5vw] -rotate-2 overflow-hidden !rounded-none !border-x-0 py-6 md:py-9">
         <h2 className="sr-only">What we do</h2>
-        <ul data-track className="flex w-max font-display text-5xl font-extrabold tracking-tight md:text-7xl">
+        <ul data-track className="flex w-max font-poster text-5xl uppercase md:text-8xl">
           {row(false)}
           {row(true)}
         </ul>

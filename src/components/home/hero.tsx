@@ -8,6 +8,7 @@ import { onIntroDone } from "@/lib/intro";
 import { SplitReveal } from "@/components/ui/split-reveal";
 import { TransitionLink } from "@/components/ui/transition-link";
 import { Magnetic } from "@/components/ui/magnetic";
+import { Roll } from "@/components/ui/roll";
 import { HeroWidgets } from "@/components/widgets/hero-widgets";
 import type { HeroMotion } from "./hero-scene";
 
@@ -87,15 +88,15 @@ export function Hero() {
       <HeroWidgets />
 
       <div className="shell relative z-[2] flex min-h-[100dvh] flex-col justify-end pb-24 pt-24 md:pb-16 lg:pb-14">
-        <p data-fade className="mono-label mb-6 md:mb-8">
+        <p data-fade className="kicker mb-6 text-sm text-mute md:mb-8 md:text-base">
           Web, app and social media studio in India
         </p>
 
         <div data-parallax className="relative">
           {/* Company tagline. Tablet and up: one clause per line. Phones: "dream it," and
               "code it." stay together (nowrap) so the words never orphan. */}
-          <SplitReveal as="h1" id="hero-title" by="chars" onIntro className="display-xl !text-[clamp(3rem,8.2vw,9rem)] text-ink">
-            You <span className="whitespace-nowrap"><span className="text-outline">dream</span> it,</span>
+          <SplitReveal as="h1" id="hero-title" by="chars" onIntro className="display-xl !text-[clamp(3.5rem,10.5vw,11.5rem)] text-ink">
+            You <span className="whitespace-nowrap"><span className="text-script">dream</span> it,</span>
             <br className="hidden md:inline" /> we <span className="whitespace-nowrap"><span className="text-indigo">code</span> it.</span>
           </SplitReveal>
         </div>
@@ -108,13 +109,13 @@ export function Hero() {
           <div data-fade className="flex flex-wrap items-center gap-3 lg:col-span-7 lg:justify-end">
             <Magnetic>
               <TransitionLink href="/contact" className="btn btn-primary">
-                Start a project
+                <Roll>Start a project</Roll>
                 <ArrowUpRight weight="bold" className="size-4" />
               </TransitionLink>
             </Magnetic>
             <Magnetic>
               <TransitionLink href="/work" className="btn btn-ghost">
-                See the work
+                <Roll>See the work</Roll>
                 <ArrowDownRight weight="bold" className="size-4" />
               </TransitionLink>
             </Magnetic>

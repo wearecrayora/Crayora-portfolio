@@ -15,6 +15,8 @@ export type Service = {
   /** <title> and meta description for the service page. */
   seoTitle: string;
   metaDescription: string;
+  /** Short- and long-tail search phrases for the service page. */
+  keywords: string[];
   intro: string;
   features: { title: string; body: string }[];
   /** Logo files in /public/stack. */
@@ -44,6 +46,24 @@ export const services: Service[] = [
     seoTitle: "Website Development Company in India",
     metaDescription:
       "Custom, SEO-ready websites and e-commerce stores built with Next.js by Crayora, a web development company in India working with clients in the UAE, UK and USA.",
+    keywords: [
+      "website development company",
+      "web design agency",
+      "website designer near me",
+      "e-commerce website development",
+      "Next.js development",
+      "custom website design",
+      "SEO friendly website",
+      "website development company in Berhampur Odisha",
+      "best web design agency in Odisha for small businesses",
+      "affordable e-commerce website development in India",
+      "real estate website development company in India",
+      "perfume brand e-commerce website design",
+      "construction company website design and development",
+      "restaurant website with online ordering",
+      "coaching institute website with online payments",
+      "website redesign services for better Google rankings",
+    ],
     intro:
       "We design and build websites that load fast, rank well and turn visitors into enquiries. Every site is custom designed, developed with Next.js and handed over with the SEO groundwork already done.",
     features: [
@@ -117,6 +137,20 @@ export const services: Service[] = [
     seoTitle: "Android & iOS App Development Company",
     metaDescription:
       "Android and iOS app development by Crayora. Cross-platform Flutter and React Native apps with APIs, payments, push notifications and Play Store and App Store launch.",
+    keywords: [
+      "app development company",
+      "Android app development",
+      "iOS app development",
+      "Flutter app development",
+      "React Native development",
+      "mobile app developers India",
+      "Android and iOS app development company in Odisha",
+      "cross-platform mobile app development for startups",
+      "e-commerce mobile app development in India",
+      "food delivery app development cost in India",
+      "app development company for small businesses",
+      "Play Store and App Store app launch services",
+    ],
     intro:
       "We design and develop mobile apps for Android and iOS from a single codebase, so you launch on both stores sooner and maintain one product instead of two.",
     features: [
@@ -189,6 +223,22 @@ export const services: Service[] = [
     seoTitle: "Social Media Marketing Agency in India",
     metaDescription:
       "Social media marketing by Crayora: content strategy, photo and video shoots, reels, posting and full account handling for Instagram, Facebook, YouTube and LinkedIn.",
+    keywords: [
+      "social media marketing agency",
+      "Instagram marketing",
+      "reels editing",
+      "social media management",
+      "content creation agency",
+      "video shoots for brands",
+      "social media marketing agency in Berhampur Odisha",
+      "Instagram reels marketing for restaurants and cafes",
+      "social media management for local businesses in India",
+      "Instagram account handling services for small business",
+      "reels shoot and editing for real estate and builders",
+      "social media marketing for automobile dealers",
+      "food blogger collaborations and restaurant promotion Berhampur",
+      "monthly social media content calendar and posting services",
+    ],
     intro:
       "We run your social media end to end. Strategy, shoot days, editing, captions, scheduling, replies and reporting, handled by one team so your brand shows up consistently every week.",
     features: [
@@ -259,6 +309,20 @@ export const services: Service[] = [
     seoTitle: "Custom Software Development Company in India",
     metaDescription:
       "Custom software development by Crayora: SaaS platforms, CRMs, dashboards and marketplaces with role-based access, payments and cloud integrations.",
+    keywords: [
+      "custom software development",
+      "SaaS development",
+      "web application development",
+      "CRM development",
+      "ERP software development",
+      "dashboard development",
+      "custom software development company in Odisha",
+      "SaaS product development for startups in India",
+      "school and coaching institute management software",
+      "inventory and billing software for small business",
+      "custom CRM for real estate agencies",
+      "web platform development with Razorpay payments",
+    ],
     intro:
       "When off-the-shelf tools don't fit, we build software that does. SaaS products, internal dashboards, CRMs and marketplaces designed around your workflow and built to scale with you.",
     features: [

@@ -7,15 +7,14 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 import type { Project } from "@/data/projects";
 import { countryByCode } from "@/data/countries";
 import { TransitionLink } from "@/components/ui/transition-link";
-import { cn } from "@/lib/cn";
 
-type Props = { project: Project; large?: boolean; priority?: boolean };
+type Props = { project: Project; priority?: boolean };
 
 /**
  * Work card. boneyard shows a skeleton snapshotted from this exact card until
  * the screenshot has loaded, then cross-fades to the real thing.
  */
-export function ProjectCard({ project, large, priority }: Props) {
+export function ProjectCard({ project, priority }: Props) {
   const [loaded, setLoaded] = useState(false);
   const country = countryByCode[project.country];
 
@@ -29,7 +28,7 @@ export function ProjectCard({ project, large, priority }: Props) {
     <TransitionLink href={`/work/${project.slug}`} className="group flex h-full flex-col gap-5">
       {/* Frame follows the screenshot's own proportions so the whole site shows, uncropped. */}
       <div
-        className="relative overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface-2 shadow-[var(--shadow-card)] transition-[translate,box-shadow] duration-500 ease-[var(--ease-crayora)] group-hover:-translate-y-1.5 group-hover:shadow-[var(--shadow-lift)]"
+        className="fx-clip relative overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface-2 shadow-[var(--shadow-card)] transition-[translate,box-shadow] duration-500 ease-[var(--ease-crayora)] group-hover:-translate-y-1.5 group-hover:shadow-[var(--shadow-lift)]"
         style={{ aspectRatio: `${project.image.width} / ${project.image.height}` }}
       >
         <Image
@@ -37,7 +36,7 @@ export function ProjectCard({ project, large, priority }: Props) {
           alt={`${project.title} website by Crayora`}
           fill
           priority={priority}
-          sizes={large ? "(min-width: 1440px) 1344px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+          sizes="(min-width: 768px) 50vw, 100vw"
           onLoad={() => setLoaded(true)}
           className="object-cover"
         />
@@ -47,7 +46,7 @@ export function ProjectCard({ project, large, priority }: Props) {
       </div>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className={cn("font-display font-bold tracking-tight", large ? "text-3xl md:text-4xl" : "text-2xl")}>
+          <h3 className="font-display text-2xl font-bold tracking-tight">
             {project.title}
           </h3>
           <p className="mt-1 text-sm text-mute">
@@ -64,7 +63,7 @@ export function ProjectCard({ project, large, priority }: Props) {
 
   return (
     <Skeleton
-      name={large ? "project-card-large" : "project-card"}
+      name="project-card"
       loading={!loaded}
       className="h-full"
       fallback={

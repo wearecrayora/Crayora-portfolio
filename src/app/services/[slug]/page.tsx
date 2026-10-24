@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { process, serviceBySlug, services } from "@/data/services";
+import { serviceBySlug, services } from "@/data/services";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { absoluteUrl, organizationId, pageMetadata } from "@/lib/seo";
@@ -15,6 +15,8 @@ import { ProjectCard } from "@/components/work/project-card";
 import { CtaBlock } from "@/components/home/cta-block";
 import { Sparkle } from "@/components/brand/logo";
 import { fitHeading } from "@/lib/fit-heading";
+import { ProcessStair } from "@/components/services/process-stair";
+import { SocialShowcase } from "@/components/social/social-showcase";
 
 export const dynamicParams = false;
 
@@ -26,7 +28,12 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const { slug } = await params;
   const service = serviceBySlug(slug);
   if (!service) return {};
-  return pageMetadata({ title: service.seoTitle, description: service.metaDescription, path: `/services/${service.slug}` });
+  return pageMetadata({
+    title: service.seoTitle,
+    description: service.metaDescription,
+    path: `/services/${service.slug}`,
+    keywords: service.keywords,
+  });
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
@@ -63,7 +70,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <header className="shell grid gap-14 pb-20 pt-32 md:pb-28 md:pt-40 lg:grid-cols-12 lg:items-center">
         <div className="@container lg:col-span-7">
           <Breadcrumbs items={[["Home", "/"], ["Services", "/services"], [service.name, path]]} />
-          <div style={{ fontSize: fitHeading(service.name, "clamp(2.5rem, 6.4vw, 6.25rem)") }}>
+          <div style={{ fontSize: fitHeading(service.name, "clamp(2.75rem, 7.2vw, 7.25rem)") }}>
             <SplitReveal as="h1" by="chars" onIntro delay={0.3} className="display-lg mt-8 !text-[1em]">
               {service.name}
             </SplitReveal>
@@ -91,7 +98,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </SplitReveal>
           <div className="mt-14 grid gap-4 md:grid-cols-2">
             {service.features.map((f) => (
-              <div key={f.title} className="glass flex flex-col gap-4 rounded-[var(--radius-panel)] p-8 md:p-10">
+              <div key={f.title} className="fx-up tilt glass flex flex-col gap-4 rounded-[var(--radius-panel)] p-8 md:p-10">
                 <Sparkle className="size-7 text-indigo" />
                 <h3 className="font-display text-2xl font-bold tracking-tight md:text-3xl">{f.title}</h3>
                 <p className="max-w-[44ch] text-lg leading-relaxed text-mute">{f.body}</p>
@@ -109,21 +116,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
-      <section className="shell py-24 md:py-32" aria-labelledby="how-title">
-        <SplitReveal id="how-title" className="display-md">
-          How we work
-        </SplitReveal>
-        <ol className="mt-14 grid gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
-          {process.map((step, i) => (
-            <li key={step.title} className="border-t border-line-strong pt-6">
-              <span className="font-mono text-sm text-indigo-hi">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-3 font-display text-2xl font-bold tracking-tight">{step.title}</h3>
-              <p className="mt-3 leading-relaxed text-mute">{step.body}</p>
-            </li>
-          ))}
-        </ol>
+      {service.key === "social" && <SocialShowcase />}
 
-        <h2 className="mt-24 font-display text-2xl font-bold tracking-tight md:text-3xl">Tools and platforms</h2>
+      <ProcessStair />
+
+      <section className="shell py-24 md:py-32" aria-labelledby="tools-title">
+        <h2 id="tools-title" className="font-display text-2xl font-bold tracking-tight md:text-3xl">Tools and platforms</h2>
         {/* Column count matches the tool count so the grid never has empty cells. */}
         <ul
           className={`mt-8 grid gap-3 ${

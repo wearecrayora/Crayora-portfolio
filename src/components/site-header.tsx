@@ -9,12 +9,14 @@ import { navLinks, site } from "@/data/site";
 import { Logo } from "@/components/brand/logo";
 import { TransitionLink } from "@/components/ui/transition-link";
 import { ScrambleText } from "@/components/ui/scramble-text";
+import { Roll } from "@/components/ui/roll";
 import { cn } from "@/lib/cn";
+import { setMenuOpen, useMenuOpen } from "@/lib/menu";
 
 export function SiteHeader() {
   const bar = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
+  const open = useMenuOpen();
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
@@ -67,16 +69,12 @@ export function SiteHeader() {
     { dependencies: [open] },
   );
 
-  // Close the menu whenever the route changes (adjusting state during render).
-  const [lastPath, setLastPath] = useState(pathname);
-  if (pathname !== lastPath) {
-    setLastPath(pathname);
-    setOpen(false);
-  }
+  // Close the menu whenever the route changes.
+  useEffect(() => setMenuOpen(false), [pathname]);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -103,8 +101,8 @@ export function SiteHeader() {
                   <TransitionLink
                     href={link.href}
                     className={cn(
-                      "text-sm font-medium transition-colors hover:text-ink",
-                      pathname === link.href ? "text-ink" : "text-mute",
+                      "inline-block py-3 text-sm font-medium transition-colors hover:text-ink",
+                      pathname === link.href || pathname.startsWith(`${link.href}/`) ? "text-ink" : "text-mute",
                     )}
                   >
                     <ScrambleText text={link.label} />
@@ -115,13 +113,13 @@ export function SiteHeader() {
 
             <div className="flex items-center gap-3">
               <TransitionLink href="/contact" className="btn btn-primary hidden !px-5 !py-3 text-sm sm:inline-flex">
-                Start a project
+                <Roll>Start a project</Roll>
                 <ArrowUpRight weight="bold" className="size-4" />
               </TransitionLink>
               <button
                 type="button"
-                onClick={() => setOpen((v) => !v)}
-                className="relative z-10 grid size-11 place-items-center rounded-full border border-line-strong text-ink lg:hidden"
+                onClick={() => setMenuOpen((v) => !v)}
+                className="relative z-10 hidden size-11 place-items-center rounded-full border border-line-strong text-ink md:grid lg:hidden"
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? "Close menu" : "Open menu"}
@@ -136,7 +134,7 @@ export function SiteHeader() {
       <div
         ref={menu}
         id="mobile-menu"
-        className="glass-strong invisible fixed inset-0 z-30 flex flex-col justify-between !rounded-none !border-0 px-4 pb-10 pt-28 md:px-10 lg:hidden"
+        className="glass-strong invisible fixed inset-0 z-30 flex flex-col justify-between !rounded-none !border-0 px-4 pb-28 pt-24 md:px-10 md:pb-10 md:pt-28 lg:hidden"
         style={{ clipPath: "circle(0% at 100% 0%)" }}
         aria-hidden={!open}
       >
@@ -146,8 +144,8 @@ export function SiteHeader() {
               <TransitionLink
                 data-menu-item
                 href={link.href}
-                onClick={() => setOpen(false)}
-                className="block font-display text-5xl font-extrabold tracking-tight text-ink"
+                onClick={() => setMenuOpen(false)}
+                className="block font-display text-6xl font-extrabold uppercase tracking-tight text-ink [font-stretch:72%]"
                 tabIndex={open ? 0 : -1}
               >
                 {link.label}

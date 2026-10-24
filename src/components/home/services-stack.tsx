@@ -122,7 +122,7 @@ export function ServicesStack() {
                 <h3
                   id={`service-${service.key}`}
                   className={cn("display-md", i === 1 ? "text-white" : "text-ink")}
-                  style={{ fontSize: fitHeading(service.title, "clamp(2rem, 4.2vw, 4rem)") }}
+                  style={{ fontSize: fitHeading(service.title, "clamp(2.25rem, 4.8vw, 4.75rem)") }}
                 >
                   {service.title}
                 </h3>

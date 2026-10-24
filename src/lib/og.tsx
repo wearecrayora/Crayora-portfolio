@@ -21,12 +21,13 @@ const readLogo = () => readFile(join(process.cwd(), "public/brand/logo-dark.svg"
 const readMark = () => readFile(join(process.cwd(), "public/brand/mark.svg"));
 const readShot = (slug: string) => readFile(join(process.cwd(), "src/assets/og/work", `${slug}.jpg`));
 
-let fonts: Promise<{ name: string; data: Buffer; weight: 500 | 800; style: "normal" }[]> | undefined;
+// The site's poster, body and label faces (Satori needs .woff, not .woff2).
+let fonts: Promise<{ name: string; data: Buffer; weight: 400 | 500; style: "normal" }[]> | undefined;
 const loadFonts = () =>
   (fonts ??= Promise.all([
-    readFile(join(process.cwd(), "src/assets/og/fonts/syne-latin-800-normal.woff")).then((data) => ({ name: "Syne", data, weight: 800 as const, style: "normal" as const })),
-    readFile(join(process.cwd(), "src/assets/og/fonts/geist-sans-latin-500-normal.woff")).then((data) => ({ name: "Geist", data, weight: 500 as const, style: "normal" as const })),
-    readFile(join(process.cwd(), "src/assets/og/fonts/geist-mono-latin-500-normal.woff")).then((data) => ({ name: "Geist Mono", data, weight: 500 as const, style: "normal" as const })),
+    readFile(join(process.cwd(), "src/assets/og/fonts/anton-latin-400-normal.woff")).then((data) => ({ name: "Anton", data, weight: 400 as const, style: "normal" as const })),
+    readFile(join(process.cwd(), "src/assets/og/fonts/figtree-latin-500-normal.woff")).then((data) => ({ name: "Figtree", data, weight: 500 as const, style: "normal" as const })),
+    readFile(join(process.cwd(), "src/assets/og/fonts/source-code-pro-latin-500-normal.woff")).then((data) => ({ name: "Source Code Pro", data, weight: 500 as const, style: "normal" as const })),
   ]));
 
 type OgInput = {
@@ -86,7 +87,7 @@ export async function renderOg({ eyebrow, title, subtitle, screenshot }: OgInput
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: CANVAS, fontFamily: "Geist" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: CANVAS, fontFamily: "Figtree" }}>
         {/* Aurora */}
         <img src={AURORA} width={1200} height={630} alt="" style={{ position: "absolute", left: 0, top: 0 }} />
 
@@ -94,10 +95,10 @@ export async function renderOg({ eyebrow, title, subtitle, screenshot }: OgInput
         <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "space-between", width: columnWidth, height: "100%", padding: "60px 72px" }}>
           <img src={logo} width={228} height={60} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", alignSelf: "flex-start", padding: "9px 18px", borderRadius: 9999, ...glass, boxShadow: "none", fontFamily: "Geist Mono", fontSize: 17, letterSpacing: 2, color: INDIGO, textTransform: "uppercase" }}>
+            <div style={{ display: "flex", alignSelf: "flex-start", padding: "9px 18px", borderRadius: 9999, ...glass, boxShadow: "none", fontFamily: "Source Code Pro", fontSize: 17, letterSpacing: 2, color: INDIGO, textTransform: "uppercase" }}>
               {eyebrow}
             </div>
-            <div style={{ display: "flex", flexDirection: "column", marginTop: 26, fontFamily: "Syne", fontWeight: 800, fontSize: size, lineHeight: 1, letterSpacing: -size * 0.04, color: INK }}>
+            <div style={{ display: "flex", flexDirection: "column", marginTop: 26, fontFamily: "Anton", fontWeight: 400, fontSize: size, lineHeight: 1, textTransform: "uppercase", color: INK }}>
               {title.split("\n").map((line) => (
                 <div key={line}>{line}</div>
               ))}

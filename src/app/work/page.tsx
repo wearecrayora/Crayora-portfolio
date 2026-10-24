@@ -1,16 +1,23 @@
 import { WorkArchive } from "@/components/work/work-archive";
-import { SplitReveal } from "@/components/ui/split-reveal";
+import { PageHero } from "@/components/ui/page-hero";
 import { projects } from "@/data/projects";
 import { countries } from "@/data/countries";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 
 export const metadata = pageMetadata({
-  title: "Our Work: Client Projects by Country",
+  title: "Our Work: Website & E-commerce Projects Portfolio",
   description:
-    "Case studies from Crayora's client work across India, the UAE, the UK and the USA, with the brief, the build and a link to every live project.",
+    "Every Crayora project, line by line: websites, e-commerce stores and web platforms built for clients in India, the UAE, the UK and the USA, with a live link to each.",
   path: "/work",
+  keywords: [
+    "web design portfolio India",
+    "website development case studies",
+    "e-commerce website examples",
+    "Next.js website portfolio",
+    "website design agency portfolio Odisha",
+    "websites built for real estate, restaurants, perfume and coaching brands",
+  ],
 });
 
 const countryCount = countries.filter((c) => c.code !== "global").length;
@@ -35,14 +42,18 @@ export default function WorkPage() {
           },
         }}
       />
-      <Breadcrumbs items={[["Home", "/"], ["Work", "/work"]]} />
-      <SplitReveal as="h1" by="chars" onIntro delay={0.3} className="display-xl mt-8">
-        The <span className="text-outline">work.</span>
-      </SplitReveal>
-      <p className="mt-8 max-w-[52ch] text-lg text-mute md:text-xl">
-        {projects.length} projects across {countryCount} countries, grouped by where our clients are. Pick a country to see the
-        work we have delivered there.
-      </p>
+      <PageHero
+        word="Work"
+        script="our"
+        breadcrumbs={[["Home", "/"], ["Work", "/work"]]}
+        label={`/ Archive ${new Date().getFullYear()}`}
+        intro={
+          <>
+            All {projects.length} projects across {countryCount} countries, one line each. Filter by where the client is, or open
+            any row for the full case study.
+          </>
+        }
+      />
 
       <div className="mt-16 md:mt-24">
         <WorkArchive />

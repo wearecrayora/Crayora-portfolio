@@ -68,7 +68,7 @@ export function Studio() {
       <h2 id="studio-title" className="sr-only">
         The studio
       </h2>
-      <p data-manifesto className="max-w-[26ch] font-display text-3xl font-bold leading-[1.12] tracking-tight text-ink sm:text-4xl md:text-6xl">
+      <p data-manifesto className="max-w-[28ch] font-serif text-3xl font-medium leading-[1.15] tracking-[-0.01em] text-ink sm:text-4xl md:text-6xl">
         {manifesto}
       </p>
 
@@ -76,7 +76,7 @@ export function Studio() {
         {stats.map((stat) => (
           <div data-stat key={stat.label} className="border-t border-line-strong pt-6">
             <dt className="mono-label">{stat.label}</dt>
-            <dd className="mt-3 font-display text-5xl font-extrabold tracking-tighter text-ink sm:text-6xl lg:text-8xl">
+            <dd className="mt-3 font-poster text-6xl text-ink sm:text-7xl lg:text-9xl">
               <span data-count={stat.value}>{stat.value}</span>
               <span className="text-indigo">{stat.suffix}</span>
             </dd>
@@ -90,6 +90,9 @@ export function Studio() {
           {site.founder.name}
         </a>
         , full stack developer and designer. Every project is planned, designed and shipped in-house.
+      </p>
+      <p className="fx-up mt-4 font-signature text-5xl text-indigo md:text-6xl" aria-hidden="true">
+        {site.founder.name}
       </p>
     </section>
   );

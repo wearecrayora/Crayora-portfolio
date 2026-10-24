@@ -66,7 +66,7 @@ export function Process() {
   return (
     <section ref={root} id="process" className="shell scroll-mt-24 py-28 md:py-40" aria-labelledby="process-title">
       <SplitReveal id="process-title" className="display-lg max-w-[13ch]">
-        How a project <span className="text-outline">moves.</span>
+        How a project <span className="text-script">moves.</span>
       </SplitReveal>
 
       <div data-steps className="@container relative mt-16 md:mt-24">

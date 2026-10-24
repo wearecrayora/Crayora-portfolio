@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="shell flex min-h-[100dvh] flex-col justify-center gap-10 py-32">
-      <div className="flex items-center gap-4 font-display text-[clamp(6rem,24vw,20rem)] font-extrabold leading-none tracking-tighter">
+      <div className="flex items-center gap-4 font-poster text-[clamp(7rem,30vw,24rem)] leading-none">
         4
         <Sparkle className="size-[0.7em] animate-[spin_6s_linear_infinite] text-indigo" />
         4

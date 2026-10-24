@@ -91,7 +91,7 @@ export function FeaturedWork() {
       >
         <div className="@container flex w-[80vw] shrink-0 snap-start flex-col justify-center gap-6 md:w-[52vw] lg:w-[34vw]">
           {/* Sized to this panel, not the viewport, so "Selected" never runs into the first card. */}
-          <h2 id="featured-title" className="display-lg" style={{ fontSize: fitHeading("Selected", "clamp(2.5rem, 6.4vw, 6.25rem)") }}>
+          <h2 id="featured-title" className="display-lg" style={{ fontSize: fitHeading("Selected", "clamp(2.75rem, 7.2vw, 7.25rem)") }}>
             Selected <span className="text-outline">work</span>
           </h2>
           <p className="max-w-[34ch] text-lg text-mute">
@@ -141,7 +141,7 @@ export function FeaturedWork() {
           href="/work"
           className="group flex aspect-square w-[60vw] shrink-0 snap-start flex-col items-center justify-center gap-4 rounded-full border border-line-strong text-center transition-colors duration-500 hover:border-indigo hover:bg-indigo hover:text-white md:w-[40vw] lg:w-[26vw]"
         >
-          <span className="font-display text-3xl font-extrabold tracking-tight md:text-5xl">All {projects.length}</span>
+          <span className="font-poster text-4xl uppercase md:text-6xl">All {projects.length}</span>
           <span className="flex items-center gap-2 text-mute transition-colors group-hover:text-white">
             See the work <ArrowUpRight weight="bold" className="size-4" />
           </span>

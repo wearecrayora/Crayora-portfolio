@@ -8,10 +8,14 @@ import { MARK_C_PATH, MARK_STAR_PATH, MARK_VIEWBOX } from "@/lib/logo-paths";
 
 const SEEN_KEY = "crayora:seen";
 
+// Bottom edge of the curtain (viewBox 0 0 100 100): flat ↔ sagging as it lifts.
+const FLAT = "M0 0 L100 0 L100 0 Q50 0 0 0 Z";
+const SAG = "M0 0 L100 0 L100 0 Q50 100 0 0 Z";
+
 /**
  * First-load sequence: the C is drawn stroke by stroke while a counter runs,
  * the sparkle spins into place, then grows until it floods the screen and the
- * whole curtain lifts to reveal the page.
+ * whole curtain lifts, its bottom edge bowing like fabric, to reveal the page.
  */
 export function Preloader() {
   const root = useRef<HTMLDivElement>(null);
@@ -71,7 +75,12 @@ export function Preloader() {
           .to(q("[data-c]"), { scale: 0.6, autoAlpha: 0, transformOrigin: "50% 50%", duration: 0.6, ease: "crayora" }, 0.1)
           .to(q("[data-star]"), { rotate: 90, scale: 110, duration: 1.1, ease: "expo.in" }, 0.15)
           .set(el, { backgroundColor: "var(--color-indigo)" })
-          .to(el, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.9, ease: "crayora" }, ">-0.05");
+          // The flooded star overflows the curtain; hide it so it can't trail behind the lift.
+          .set(q("[data-star]"), { autoAlpha: 0 })
+          .addLabel("lift", ">-0.05")
+          .to(el, { yPercent: -100, duration: 1.05, ease: "power4.inOut" }, "lift")
+          .to(q("[data-curve] path"), { attr: { d: SAG }, duration: 0.5, ease: "power2.in" }, "lift")
+          .to(q("[data-curve] path"), { attr: { d: FLAT }, duration: 0.55, ease: "power2.out" }, "lift+=0.5");
 
       Promise.all([new Promise<void>((r) => intro.eventCallback("onComplete", () => r())), document.fonts.ready]).then(
         outro,
@@ -90,9 +99,11 @@ export function Preloader() {
     <div
       ref={root}
       className="preloader fixed inset-0 z-[100] flex items-center justify-center bg-canvas"
-      style={{ clipPath: "inset(0% 0% 0% 0%)" }}
       aria-hidden="true"
     >
+      <svg data-curve className="absolute inset-x-0 top-full h-[18vh] w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d={FLAT} fill="var(--color-indigo)" />
+      </svg>
       <svg viewBox={MARK_VIEWBOX} className="w-24 overflow-visible sm:w-32" aria-hidden="true">
         <path
           data-c
@@ -111,7 +122,7 @@ export function Preloader() {
       <div
         data-meta
         data-counter
-        className="absolute bottom-4 right-4 font-display text-6xl font-extrabold tabular-nums tracking-tighter text-ink sm:right-8 sm:text-8xl"
+        className="absolute bottom-4 right-4 font-poster text-7xl tabular-nums text-ink sm:right-8 sm:text-9xl"
       >
         000
       </div>

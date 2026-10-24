@@ -10,6 +10,8 @@ type PageMeta = {
   type?: "website" | "article";
   /** Defaults to the logo image; case studies pass their generated screenshot image. */
   image?: { url: string; width: number; height: number; alt: string };
+  /** Short- and long-tail search phrases for this page. */
+  keywords?: string[];
 };
 
 /**
@@ -23,10 +25,11 @@ type PageMeta = {
  */
 export const logoShareImage = { url: "/brand/og-logo.png", width: 1200, height: 630, alt: "Crayora logo" };
 
-export function pageMetadata({ title, description, path, type = "website", image = logoShareImage }: PageMeta): Metadata {
+export function pageMetadata({ title, description, path, type = "website", image = logoShareImage, keywords }: PageMeta): Metadata {
   return {
     title,
     description,
+    keywords,
     alternates: { canonical: path },
     openGraph: {
       type,

@@ -80,7 +80,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <header className="@container shell pt-32 md:pt-40">
         <Breadcrumbs items={[["Home", "/"], ["Work", "/work"], [project.title, `/work/${project.slug}`]]} />
 
-        <div style={{ fontSize: fitHeading(project.title, "clamp(3rem, 9vw, 9.5rem)") }}>
+        <div style={{ fontSize: fitHeading(project.title, "clamp(3.25rem, 10vw, 11rem)") }}>
           <SplitReveal as="h1" by="chars" onIntro delay={0.3} className="display-xl mt-8 max-w-[14ch] !text-[1em]">
             {project.title}
           </SplitReveal>
@@ -183,7 +183,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           {/* The trailing W reserves room for the arrow beside the last word. */}
           <span
             className="display-lg mt-4 flex items-center gap-6"
-            style={{ fontSize: fitHeading(`${next.title}W`, "clamp(2.5rem, 6.4vw, 6.25rem)") }}
+            style={{ fontSize: fitHeading(`${next.title}W`, "clamp(2.75rem, 7.2vw, 7.25rem)") }}
           >
             {next.title}
             <ArrowUpRight weight="bold" className="size-12 shrink-0 text-indigo transition-transform duration-500 group-hover:rotate-45 md:size-20" />

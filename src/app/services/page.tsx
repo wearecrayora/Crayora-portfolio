@@ -1,9 +1,8 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { services } from "@/data/services";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
-import { SplitReveal } from "@/components/ui/split-reveal";
+import { PageHero } from "@/components/ui/page-hero";
 import { TransitionLink } from "@/components/ui/transition-link";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CtaBlock } from "@/components/home/cta-block";
 import { fitHeading } from "@/lib/fit-heading";
@@ -32,14 +31,13 @@ export default function ServicesPage() {
         }}
       />
       <div className="shell pb-24 pt-32 md:pb-32 md:pt-40">
-        <Breadcrumbs items={[["Home", "/"], ["Services", "/services"]]} />
-        <SplitReveal as="h1" by="chars" onIntro delay={0.3} className="display-xl mt-8">
-          Our <span className="text-outline">services.</span>
-        </SplitReveal>
-        <p className="mt-8 max-w-[56ch] text-lg text-mute md:text-xl">
-          Four disciplines under one roof: websites, mobile apps, social media and custom software, planned, designed and
-          delivered by the same team.
-        </p>
+        <PageHero
+          word="Services"
+          script="our"
+          breadcrumbs={[["Home", "/"], ["Services", "/services"]]}
+          label={`/ ${services.length} disciplines`}
+          intro="Four disciplines under one roof: websites, mobile apps, social media and custom software, planned, designed and delivered by the same team."
+        />
 
         <ul className="mt-16 border-t border-line-strong md:mt-24">
           {services.map((s) => (
@@ -51,7 +49,7 @@ export default function ServicesPage() {
                 <div className="@container min-w-0 md:col-span-6">
                   <h2
                     className="display-md transition-transform duration-500 ease-[var(--ease-crayora)] group-hover:translate-x-3"
-                    style={{ fontSize: fitHeading(s.name, "clamp(2rem, 4.2vw, 4rem)") }}
+                    style={{ fontSize: fitHeading(s.name, "clamp(2.25rem, 4.8vw, 4.75rem)") }}
                   >
                     {s.name}
                   </h2>

@@ -40,7 +40,7 @@ export function ScrollProgress() {
       type="button"
       onClick={() => lenis?.scrollTo(0, { duration: 1.6 })}
       aria-label="Back to top"
-      className="glass invisible fixed bottom-4 left-4 z-50 grid size-14 place-items-center rounded-full text-ink md:bottom-6 md:left-6"
+      className="glass invisible fixed bottom-6 left-6 z-50 hidden size-14 place-items-center rounded-full text-ink md:grid"
     >
       <svg viewBox="0 0 48 48" className="absolute inset-0 size-full -rotate-90" aria-hidden="true">
         <circle cx="24" cy="24" r={R} fill="none" stroke="var(--color-line-strong)" strokeWidth="2" />

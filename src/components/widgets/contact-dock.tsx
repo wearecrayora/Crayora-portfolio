@@ -98,7 +98,7 @@ export function ContactDock() {
     <div
       ref={root}
       // The wrapper ignores the pointer so the hidden links' empty space can't trigger a hover.
-      className="pointer-events-none fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 md:bottom-6 md:right-6"
+      className="pointer-events-none fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4.75rem)] right-4 z-50 flex flex-col items-end gap-3 md:bottom-6 md:right-6"
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOpen(false)}

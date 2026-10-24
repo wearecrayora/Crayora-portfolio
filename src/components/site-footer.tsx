@@ -46,7 +46,7 @@ export function SiteFooter() {
       <footer className="relative flex flex-col justify-between gap-16 overflow-hidden lg:fixed lg:inset-x-0 lg:bottom-0 lg:h-[100svh] lg:min-h-[640px] lg:gap-0 bg-[linear-gradient(180deg,rgb(246_242_236/0.7)_0%,rgb(214_204_255/0.55)_100%)] pt-24 backdrop-blur-2xl md:pt-28">
         <div className="shell grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-display text-3xl font-bold tracking-tight md:text-4xl">Say hello.</p>
+            <p className="font-script text-5xl text-indigo md:text-6xl">Say hello.</p>
             <a
               href={`mailto:${site.email}`}
               className="link-underline mt-4 inline-block break-all text-lg text-indigo-hi md:text-xl"
@@ -70,10 +70,10 @@ export function SiteFooter() {
           <nav className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7" aria-label="Footer">
             <div>
               <h2 className="mono-label">Services</h2>
-              <ul className="mt-4 flex flex-col gap-2">
+              <ul className="mt-3 flex flex-col">
                 {services.map((s) => (
                   <li key={s.key}>
-                    <TransitionLink href={`/services/${s.slug}`} className="text-ink/85 transition-colors hover:text-ink">
+                    <TransitionLink href={`/services/${s.slug}`} className="inline-block py-1.5 text-ink/85 transition-colors hover:text-ink">
                       <ScrambleText text={s.name} />
                     </TransitionLink>
                   </li>
@@ -82,10 +82,10 @@ export function SiteFooter() {
             </div>
             <div>
               <h2 className="mono-label">Studio</h2>
-              <ul className="mt-4 flex flex-col gap-2">
+              <ul className="mt-3 flex flex-col">
                 {[...navLinks, { label: "Contact", href: "/contact" }].map((l) => (
                   <li key={l.href}>
-                    <TransitionLink href={l.href} className="text-ink/85 transition-colors hover:text-ink">
+                    <TransitionLink href={l.href} className="inline-block py-1.5 text-ink/85 transition-colors hover:text-ink">
                       <ScrambleText text={l.label} />
                     </TransitionLink>
                   </li>
@@ -94,10 +94,10 @@ export function SiteFooter() {
             </div>
             <div>
               <h2 className="mono-label">Follow</h2>
-              <ul className="mt-4 flex flex-col gap-2">
+              <ul className="mt-3 flex flex-col">
                 {site.socials.map((s) => (
                   <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-ink/85 transition-colors hover:text-ink">
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 text-ink/85 transition-colors hover:text-ink">
                       <ScrambleText text={s.label} />
                     </a>
                   </li>

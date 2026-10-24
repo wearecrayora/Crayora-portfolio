@@ -1,19 +1,18 @@
 /**
- * Approximate width of a word in Syne ExtraBold, in em. Capitals and the wide
- * lowercase letters (m, w) are much wider than average, so all-caps names like
- * "SSBWINGS" need far more room than their letter count suggests.
+ * Approximate width of a word in the display face (Archivo ExtraBold at 72%
+ * width, in capitals), in em. M and W are much wider than average and I much
+ * narrower, so the letters themselves matter more than the count.
  */
-// Calibrated against rendered Syne 800 with the site's tight tracking:
-// "Pharmaceuticals" measures about 13.2em and "SSBWINGS" about 8.7em.
+// Calibrated against the rendered .display-md style:
+// "PHARMACEUTICALS" measures about 8.0em and "SSBWINGS" about 4.3em.
 export function wordWidthEm(word: string) {
   let em = 0;
-  for (const ch of word) {
-    if (/[MW]/.test(ch)) em += 1.45;
-    else if (/[IJ]/.test(ch)) em += 0.55;
-    else if (/[A-Z]/.test(ch)) em += 1.12;
-    else if (/[mw]/.test(ch)) em += 1.3;
-    else if (/[ijlt.,'!|]/.test(ch)) em += 0.55;
-    else em += 0.92;
+  for (const ch of word.toUpperCase()) {
+    if (/[MW]/.test(ch)) em += 0.76;
+    else if (/[IJ]/.test(ch)) em += 0.27;
+    else if (/[A-Z0-9]/.test(ch)) em += 0.54;
+    else if (ch === "&") em += 0.6;
+    else em += 0.25;
   }
   return em;
 }

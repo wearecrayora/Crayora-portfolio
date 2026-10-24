@@ -20,7 +20,7 @@ export function Breadcrumbs({ items }: { items: [string, string][] }) {
                   </span>
                 ) : (
                   <>
-                    <TransitionLink href={path} className="transition-colors hover:text-ink">
+                    <TransitionLink href={path} className="-my-3 inline-block py-3 transition-colors hover:text-ink">
                       {name}
                     </TransitionLink>
                     <CaretRight className="size-3 text-dim" aria-hidden="true" />

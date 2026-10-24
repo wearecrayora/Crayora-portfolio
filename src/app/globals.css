@@ -35,9 +35,18 @@
 }
 
 @theme inline {
-  --font-display: var(--font-syne), "Arial Black", system-ui, sans-serif;
-  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  /* Headlines: Archivo, set condensed (wdth axis) for display sizes. */
+  --font-display: var(--font-archivo), "Arial Narrow", system-ui, sans-serif;
+  /* Poster type for giant words, marquees and big numbers. */
+  --font-poster: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
+  /* Brush script for one accent word in a headline. */
+  --font-script: var(--font-yellowtail), "Brush Script MT", cursive;
+  /* Handwritten signature for sign-offs. */
+  --font-signature: var(--font-signature), "Segoe Script", cursive;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-kicker: var(--font-poppins), var(--font-figtree), system-ui, sans-serif;
+  --font-mono: var(--font-source-code), ui-monospace, "SFMono-Regular", monospace;
 }
 
 @layer base {
@@ -75,7 +84,7 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 800;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
@@ -96,28 +105,53 @@
     padding-inline: clamp(1rem, 4vw, 3rem);
   }
 
-  .display-xl {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(3rem, 9vw, 9.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.045em;
-  }
-
-  .display-lg {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(2.5rem, 6.4vw, 6.25rem);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-  }
-
+  /* Display headlines: Archivo Condensed ExtraBold in capitals, like a poster. */
+  .display-xl,
+  .display-lg,
   .display-md {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(2rem, 4.2vw, 4rem);
-    line-height: 1;
-    letter-spacing: -0.035em;
+    font-stretch: 72%;
+    text-transform: uppercase;
+  }
+
+  .display-xl {
+    font-size: clamp(3.25rem, 10vw, 11rem);
+    line-height: 0.86;
+    letter-spacing: -0.015em;
+  }
+
+  .display-lg {
+    font-size: clamp(2.75rem, 7.2vw, 7.25rem);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+  }
+
+  .display-md {
+    font-size: clamp(2.25rem, 4.8vw, 4.75rem);
+    line-height: 0.92;
+    letter-spacing: -0.005em;
+  }
+
+  /* One brush-script word inside a capitals headline ("Create LOUDER"). */
+  .text-script {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-stretch: normal;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 1.08em;
+    color: var(--color-indigo);
+    padding-inline: 0.04em 0.12em;
+  }
+
+  /* Uppercase italic kicker line ("DESIGN IS NOT JUST VISUAL"). */
+  .kicker {
+    font-family: var(--font-kicker);
+    font-style: italic;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
   }
 
   /* Hollow display type for the second voice in a headline. */
@@ -312,8 +346,36 @@
   pointer-events: none;
 }
 
+/*
+ * Background photograph (a grainy lavender-to-indigo wave, Unsplash) under a warm
+ * ivory wash: the waves read as a soft tint, glass panels pick them up through their
+ * blur, and the drifting aurora lights sit on top. The photo itself drifts slowly.
+ */
+.aurora::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background: url("/bg/lavender-grain.webp") center / cover no-repeat;
+  animation: backdrop-drift 70s ease-in-out infinite alternate;
+}
+
+.aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 22% 38%, rgb(246 242 236 / 0.9) 0%, rgb(246 242 236 / 0.8) 55%, rgb(246 242 236 / 0.7) 100%);
+}
+
+@keyframes backdrop-drift {
+  to {
+    transform: translate3d(-3%, 2%, 0) scale(1.06);
+  }
+}
+
 .aurora span {
   position: absolute;
+  z-index: 1;
   border-radius: 50%;
   will-change: transform;
 }
@@ -378,10 +440,157 @@
   }
 }
 
-/* Keep SplitText line masks from clipping descenders. */
+/*
+ * Custom cursor (fine pointers only): a dot that tracks the pointer and a ring
+ * that trails it. The ring grows over links and swells into a label over
+ * anything marked [data-cursor="Label"].
+ */
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cursor.is-on {
+  opacity: 1;
+}
+
+.cursor__dot,
+.cursor__ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  translate: -50% -50%;
+}
+
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-indigo);
+}
+
+.cursor__ring {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(75 63 255 / 0.45);
+  transition:
+    width 0.45s var(--ease-crayora),
+    height 0.45s var(--ease-crayora),
+    background-color 0.45s var(--ease-crayora),
+    border-color 0.45s var(--ease-crayora);
+}
+
+.cursor.is-hover .cursor__ring {
+  width: 64px;
+  height: 64px;
+  background: rgb(75 63 255 / 0.08);
+}
+
+.cursor.is-label .cursor__ring {
+  width: 96px;
+  height: 96px;
+  background: var(--color-indigo);
+  border-color: transparent;
+}
+
+.cursor.is-label .cursor__dot {
+  opacity: 0;
+}
+
+.cursor__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cursor.is-label .cursor__label {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+/*
+ * Single-weight faces (Anton, the scripts): pin them to 400 and forbid faux bold, or
+ * headings' weight 800 makes the browser smear the glyphs (doubled outline strokes).
+ */
+.font-poster,
+.font-script,
+.font-signature,
+.text-script {
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+/* Button label that rolls up to an identical copy on hover. */
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.roll > span {
+  display: inline-block;
+  transition: transform 0.6s var(--ease-crayora);
+}
+
+.roll > span::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+:is(a, button):hover .roll > span {
+  transform: translateY(-100%);
+}
+
+/* Work preview swap: each new screenshot wipes up into the frame. */
+@keyframes preview-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.12);
+  }
+}
+
+/* Endless CSS marquee, used where a scroll-linked one would be overkill. */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee var(--marquee-speed, 60s) linear infinite;
+}
+
+.marquee-track.is-reverse {
+  animation-direction: reverse;
+}
+
+.marquee-pause:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Keep SplitText line masks from clipping descenders and the script accent's swashes. */
 .split-mask {
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
+  padding-block: 0.08em 0.16em;
+  margin-block: -0.08em -0.16em;
 }
 
 @media (prefers-reduced-motion: reduce) {

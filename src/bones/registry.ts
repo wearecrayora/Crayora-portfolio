@@ -3,14 +3,12 @@
 import { registerBones } from 'boneyard-js'
 import { configureBoneyard } from 'boneyard-js/react'
 
-import _case_cover from './case-cover.bones.json'
 import _project_card from './project-card.bones.json'
-import _project_card_large from './project-card-large.bones.json'
+import _case_cover from './case-cover.bones.json'
 
 configureBoneyard({"color":"#e9e2d8","darkColor":"#e9e2d8","animate":"shimmer","shimmerColor":"#f5f0e8","darkShimmerColor":"#f5f0e8","speed":"1.6s","stagger":40,"transition":400})
 
 registerBones({
-  "case-cover": _case_cover,
   "project-card": _project_card,
-  "project-card-large": _project_card_large,
+  "case-cover": _case_cover,
 })
