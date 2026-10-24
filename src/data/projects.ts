@@ -271,7 +271,7 @@ export const projects: Project[] = [
       "Team management with role-based access and task tracking.",
       "Invoice and payment tracking with performance dashboards.",
     ],
-    liveUrl: "https://clienter25.vercel.app/login",
+    liveUrl: "https://clienter.co.in/",
     image: img("clienter", 1080, 608),
   },
   {

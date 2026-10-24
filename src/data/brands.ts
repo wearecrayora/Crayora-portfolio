@@ -33,6 +33,7 @@ const webLogos: Record<string, LogoInfo> = {
   "hayat-interiors": { file: "web-hayat-interiors.webp" },
   "lemon-studio-dxb": { file: "web-lemon-studio-dxb.webp", tone: "dark" },
   "vyra-herbals": { file: "web-vyra-herbals.webp" },
+  clienter: { file: "web-clienter.webp" },
   "homestead-community": { file: "web-homestead-community.webp" },
   "orion-constructions": { file: "web-orion-constructions.webp" },
   "roxy-global": { file: "web-roxy-global.webp" },
