@@ -29,6 +29,48 @@ const img = (slug: string, width: number, height: number) => ({
 // Newest first: this order drives the archive, the country lists and "next project" links.
 export const projects: Project[] = [
   {
+    slug: "madhaav-aesthetic",
+    title: "Madhaav Aesthetic",
+    year: 2026,
+    country: "in",
+    location: "Berhampur, Thane & Bhiwadi",
+    type: "Website",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "SEO", "Vercel"],
+    summary:
+      "An SEO-led website for a hair transplant and skin clinic with branches in Berhampur, Thane and Bhiwadi, with online booking connected to the clinic's own management software.",
+    about:
+      "Madhaav Aesthetic & Cure Vibe Clinics treats hair loss and skin conditions in Odisha, Maharashtra and Rajasthan. Patients search by treatment and by city, so the site is built the same way: 22 treatment guides, a hub for every clinic, and local pages that pair the two. Each one has its own copy, FAQs and medical structured data. Around them sit doctor profiles, a journal, a hair graft calculator and a hair loss self-test. Patients choose a clinic, a date and a 30-minute slot online, and the booking goes to MAYUR, the practice management software we also built for the clinic, so the front desk works from one calendar.",
+    highlights: [
+      "Around 150 search-ready pages covering treatments, cities and localities, with structured data and a sitemap generated from the same content.",
+      "Online booking by clinic, date and 30-minute slot, integrated with the clinic's MAYUR software.",
+      "A hair graft calculator, a hair loss self-test and one-tap calls and WhatsApp that turn searches into consultations.",
+    ],
+    liveUrl: "https://madhaavaaesthetic.com/",
+    image: img("madhaav-aesthetic", 1904, 908),
+    featured: true,
+  },
+  {
+    slug: "mayur",
+    title: "MAYUR",
+    year: 2026,
+    country: "in",
+    location: "Berhampur, Odisha",
+    type: "Web platform",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Cloudflare"],
+    summary:
+      "Practice management software for dermatology and aesthetic clinics. Appointments, patient records, billing, pharmacy and staff for every branch in one system.",
+    about:
+      "MAYUR runs the daily work of Madhaav Aesthetic's clinics in Berhampur, Thane and Bhiwadi. It follows a patient from first enquiry to follow-up: booking and check-in, consultation notes and prescriptions, treatment packages tracked session by session, consent forms, GST invoices and payments. Pharmacy stock, staff attendance, incentives and reports sit in the same place. Each role, from reception to doctor to accountant, sees only what it needs, and owners can compare branches at a glance. Patients get their own portal with one-time-code sign-in for visits, bills and prescriptions. The dashboard shown here uses demo data.",
+    highlights: [
+      "One calendar for doctors, rooms and branches, with bookings from the clinic's website arriving in the same place.",
+      "Digital consultations, prescriptions, consents and treatment packages, linked to GST billing and pharmacy stock.",
+      "Role-based access for clinic teams, a library of 40 reports and a patient portal with one-time-code sign-in.",
+    ],
+    liveUrl: "https://mayur360.com/login",
+    image: img("mayur", 1900, 906),
+    featured: true,
+  },
+  {
     slug: "samantroy-academy",
     title: "Samantroy Academy",
     year: 2026,
@@ -444,11 +486,13 @@ export const projectsByCountry = (code: CountryCode) => projects.filter((p) => p
 
 /** Order of the home page reel: spread across countries on purpose. */
 const featuredOrder = [
-  "samantroy-academy",
-  "ssbwings",
+  "madhaav-aesthetic",
   "lemon-studio-dxb",
+  "mayur",
   "peckers-chicken",
+  "samantroy-academy",
   "coasis",
+  "ssbwings",
   "reveil-fragrance",
 ];
 export const featuredProjects = featuredOrder

@@ -112,7 +112,7 @@ function SoftwareVisual() {
   return (
     <div className="relative mx-auto aspect-[4/3] w-full max-w-xl [perspective:1400px]" data-visual>
       <div className="absolute inset-0 [transform:rotateY(-14deg)_rotateX(8deg)] [transform-style:preserve-3d]">
-        <Shot slug="coaching-shark" sizes="(min-width: 768px) 28vw, 65vw" className="absolute left-0 top-0 w-[68%] [transform:translateZ(-80px)]" />
+        <Shot slug="mayur" sizes="(min-width: 768px) 28vw, 65vw" className="absolute left-0 top-0 w-[68%] [transform:translateZ(-80px)]" />
         <Shot slug="clienter" sizes="(min-width: 768px) 28vw, 65vw" className="absolute right-0 top-[18%] w-[68%] [transform:translateZ(-40px)]" />
         <Shot slug="edusaarthi-india" sizes="(min-width: 768px) 32vw, 75vw" className="absolute bottom-0 left-[10%] w-[78%]" />
       </div>

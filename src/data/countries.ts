@@ -21,9 +21,11 @@ export const countries: Country[] = [
       { label: "Brahmapur", location: [19.31, 84.79] },
       { label: "Bengaluru", location: [12.97, 77.59] },
       { label: "Noida", location: [28.63, 77.37] },
+      { label: "Thane", location: [19.19, 72.97] },
+      { label: "Bhiwadi", location: [28.21, 76.81] },
     ],
     blurb:
-      "Home base. Defence academies, retail, wholesale, pharma, construction and education brands from Odisha to Noida and Bengaluru.",
+      "Home base. Clinics, defence academies, retail, wholesale, pharma, construction and education brands from Odisha to Thane, Noida and Bengaluru.",
   },
   {
     code: "ae",

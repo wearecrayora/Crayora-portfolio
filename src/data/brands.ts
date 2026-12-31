@@ -21,6 +21,8 @@ type LogoInfo = { file: string; tone?: "light" | "dark"; round?: boolean };
 
 // Keyed by project slug. Missing slugs (site offline at the time) fall back to a wordmark.
 const webLogos: Record<string, LogoInfo> = {
+  "madhaav-aesthetic": { file: "web-madhaav-aesthetic.webp" },
+  mayur: { file: "web-mayur.webp" },
   "samantroy-academy": { file: "web-samantroy-academy.webp" },
   ssbwings: { file: "web-ssbwings.webp", tone: "dark" },
   "bcr-traders": { file: "web-bcr-traders.webp" },

@@ -95,7 +95,7 @@ export function FeaturedWork() {
             Selected <span className="text-outline">work</span>
           </h2>
           <p className="max-w-[34ch] text-lg text-mute">
-            Six launches from four countries, with the full archive waiting at the end.
+            Eight launches from four countries, with the full archive waiting at the end.
           </p>
         </div>
 

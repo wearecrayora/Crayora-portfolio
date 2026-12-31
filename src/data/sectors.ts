@@ -51,7 +51,7 @@ export const sectors: Sector[] = [
   { name: "Restaurants & cafés", line: "Menus, ordering and reels that fill tables on a weeknight.", icon: "restaurant", photo: "Chef plating a fine-dining dish", proof: "Peckers Chicken" },
   { name: "Hotels & hospitality", line: "Venue sites that sell the atmosphere and take bookings direct.", icon: "hotel", photo: "Hotel lobby with a gold chandelier", proof: "Coasis" },
   { name: "Coaching & education", line: "Admissions sites with results walls, mock tests and payments.", icon: "education", photo: "Teacher lecturing a class of students", proof: "Samantroy Academy" },
-  { name: "Clinics & healthcare", line: "Trust-first sites with doctors, services and appointment booking.", icon: "healthcare", photo: "Doctor writing on a patient chart" },
+  { name: "Clinics & healthcare", line: "Trust-first sites with online booking, and software that runs the clinic.", icon: "healthcare", photo: "Doctor writing on a patient chart", proof: "Madhaav Aesthetic" },
   { name: "Pharmaceuticals", line: "Product catalogues and compliance-ready company profiles.", icon: "pharma", photo: "Blister packs of tablets", proof: "Renova Pharmaceuticals" },
   { name: "Fashion & handloom", line: "Lookbooks, collection drops and Instagram that moves stock.", icon: "fashion", photo: "Woman in a purple silk saree", proof: "Handloom Garden" },
   { name: "Automobile dealers", line: "Showroom sites and offer reels that bring riders in for test drives.", icon: "automobile", photo: "Red motorcycle in a showroom", proof: "Lakshmi TVS" },

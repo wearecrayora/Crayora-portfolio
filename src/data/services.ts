@@ -62,6 +62,7 @@ export const services: Service[] = [
       "construction company website design and development",
       "restaurant website with online ordering",
       "coaching institute website with online payments",
+      "clinic website design with online appointment booking",
       "website redesign services for better Google rankings",
     ],
     intro:
@@ -319,6 +320,7 @@ export const services: Service[] = [
       "custom software development company in Odisha",
       "SaaS product development for startups in India",
       "school and coaching institute management software",
+      "clinic management software for dermatologists and aesthetic clinics",
       "inventory and billing software for small business",
       "custom CRM for real estate agencies",
       "web platform development with Razorpay payments",
@@ -356,7 +358,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "What kind of custom software do you build?",
-        a: "SaaS platforms, CRMs, admin dashboards, marketplaces, booking and management systems, and internal tools for teams.",
+        a: "SaaS platforms, CRMs, admin dashboards, marketplaces, clinic and practice management software, booking systems, and internal tools for teams.",
       },
       {
         q: "Can you build a SaaS product from scratch?",

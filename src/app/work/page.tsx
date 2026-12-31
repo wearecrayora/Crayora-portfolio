@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
     "e-commerce website examples",
     "Next.js website portfolio",
     "website design agency portfolio Odisha",
-    "websites built for real estate, restaurants, perfume and coaching brands",
+    "websites built for clinics, real estate, restaurants, perfume and coaching brands",
   ],
 });
 
