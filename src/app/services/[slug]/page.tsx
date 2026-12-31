@@ -152,9 +152,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               See the work
             </TransitionLink>
           </div>
-          <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2">
+          {/* A single project gets the full width rather than half an empty row. */}
+          <div className={`mt-12 grid gap-x-6 gap-y-14 ${related.length > 1 ? "md:grid-cols-2" : ""}`}>
             {related.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
+              <ProjectCard key={p.slug} project={p} wide={related.length === 1} />
             ))}
           </div>
         </section>

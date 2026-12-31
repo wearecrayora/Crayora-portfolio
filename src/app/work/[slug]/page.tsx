@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   });
 }
 
-const serviceFor = (type: string) => serviceByKey(type === "Web platform" ? "software" : "web");
+const serviceFor = (type: string) => serviceByKey(type === "Mobile app" ? "apps" : type === "Web platform" ? "software" : "web");
 
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
@@ -52,7 +52,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   const service = serviceFor(project.type);
   const facts: { label: string; value: string; href?: string }[] = [
-    { label: "Client location", value: project.location },
+    { label: project.ownProduct ? "Built for" : "Client location", value: project.location },
     { label: "Year", value: String(project.year) },
     { label: "Type", value: project.type },
     { label: "Service", value: service.name, href: `/services/${service.slug}` },

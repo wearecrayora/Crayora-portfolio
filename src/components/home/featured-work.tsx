@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { featuredProjects, projects } from "@/data/projects";
+import { featuredProjects, projectCaption, projectNoun, projects } from "@/data/projects";
 import { countryByCode } from "@/data/countries";
 import { TransitionLink } from "@/components/ui/transition-link";
 import { fitHeading } from "@/lib/fit-heading";
@@ -95,7 +95,7 @@ export function FeaturedWork() {
             Selected <span className="text-outline">work</span>
           </h2>
           <p className="max-w-[34ch] text-lg text-mute">
-            Eight launches from four countries, with the full archive waiting at the end.
+            Nine launches from four countries, with the full archive waiting at the end.
           </p>
         </div>
 
@@ -115,7 +115,7 @@ export function FeaturedWork() {
               >
                 <Image
                   src={project.image.src}
-                  alt={`${project.title} website`}
+                  alt={`${project.title} ${projectNoun(project)}`}
                   fill
                   sizes="(min-width: 1024px) 46vw, (min-width: 768px) 64vw, 82vw"
                   className="object-cover"
@@ -131,7 +131,7 @@ export function FeaturedWork() {
                 </span>
               </div>
               <p className="-mt-2 text-sm text-mute">
-                {project.type} for a client in {project.location}
+                {projectCaption(project)}
               </p>
             </TransitionLink>
           );

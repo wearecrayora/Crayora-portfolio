@@ -1,7 +1,5 @@
 import Image from "next/image";
 import {
-  AndroidLogo,
-  AppleLogo,
   CalendarCheck,
   Camera,
   ChartLineUp,
@@ -11,7 +9,7 @@ import {
   FilmSlate,
   Hash,
 } from "@phosphor-icons/react/dist/ssr";
-import { projectBySlug } from "@/data/projects";
+import { projectBySlug, projectNoun } from "@/data/projects";
 import { Sparkle } from "@/components/brand/logo";
 import type { ServiceKey } from "@/data/services";
 
@@ -24,7 +22,7 @@ function Shot({ slug, className, sizes }: { slug: string; className?: string; si
         <span className="size-2 rounded-full bg-line-strong" />
         <span className="size-2 rounded-full bg-line-strong" />
       </div>
-      <Image src={p.image.src} alt={`${p.title} website`} width={p.image.width} height={p.image.height} sizes={sizes} className="h-auto w-full" />
+      <Image src={p.image.src} alt={`${p.title} ${projectNoun(p)}`} width={p.image.width} height={p.image.height} sizes={sizes} className="h-auto w-full" />
     </div>
   );
 }
@@ -70,14 +68,13 @@ function AppsVisual() {
           );
         })}
       </div>
+      {/* Real screens from Cray Salon: the customer's home and the owner's day. */}
       <div className="relative flex gap-4">
-        <div className="flex h-56 w-28 -rotate-6 flex-col items-center justify-center gap-3 rounded-[1.75rem] border-2 border-ink/80 bg-surface-2 shadow-[var(--shadow-lift)] md:h-64 md:w-32">
-          <AndroidLogo weight="fill" className="size-12 text-ink" />
-          <span className="mono-label !text-ink">Android</span>
+        <div className="relative aspect-[800/1740] w-24 -rotate-6 overflow-hidden rounded-[1.5rem] border-[3px] border-ink bg-ink shadow-[var(--shadow-lift)] md:w-[7.5rem]">
+          <Image src="/apps/cray-salon-home.webp" alt="Cray Salon app, customer home screen" fill sizes="120px" className="rounded-[1.3rem] object-cover" />
         </div>
-        <div className="flex h-56 w-28 translate-y-6 rotate-6 flex-col items-center justify-center gap-3 rounded-[1.75rem] border-2 border-ink bg-ink text-canvas shadow-[var(--shadow-lift)] md:h-64 md:w-32">
-          <AppleLogo weight="fill" className="size-12" />
-          <span className="font-mono text-xs uppercase tracking-[0.08em]">iOS</span>
+        <div className="relative aspect-[800/1740] w-24 translate-y-6 rotate-6 overflow-hidden rounded-[1.5rem] border-[3px] border-ink bg-ink shadow-[var(--shadow-lift)] md:w-[7.5rem]">
+          <Image src="/apps/cray-salon-today.webp" alt="Cray Salon app, owner's bookings for today" fill sizes="120px" className="rounded-[1.3rem] object-cover" />
         </div>
       </div>
     </div>

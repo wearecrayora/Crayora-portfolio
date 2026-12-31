@@ -1,6 +1,6 @@
 import type { CountryCode } from "./countries";
 
-export type ProjectType = "Website" | "E-commerce" | "Web platform";
+export type ProjectType = "Website" | "E-commerce" | "Web platform" | "Mobile app";
 
 export type Project = {
   slug: string;
@@ -16,6 +16,8 @@ export type Project = {
   highlights: string[];
   liveUrl: string;
   image: { src: string; width: number; height: number };
+  /** Crayora's own product rather than client work: captions never say "for a client". */
+  ownProduct?: boolean;
   /** Pinned to the home page "Selected work" reel. */
   featured?: boolean;
 };
@@ -68,6 +70,28 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://mayur360.com/login",
     image: img("mayur", 1900, 906),
+    featured: true,
+  },
+  {
+    slug: "cray-salon",
+    title: "Cray Salon",
+    year: 2026,
+    country: "in",
+    location: "India",
+    type: "Mobile app",
+    ownProduct: true,
+    stack: ["Flutter", "Dart", "Next.js", "Supabase", "PostgreSQL", "Firebase", "Razorpay", "Cloudflare"],
+    summary:
+      "Our own SaaS app for salon owners. Each salon gets an app in its own name and colours, with booking, a prepaid wallet, reminders and referrals.",
+    about:
+      "Most salon customers don't leave over a bad haircut. They forget, or another salon reminds them first. Cray Salon gives salons, barbershops and beauty parlours in India their own branded app to fix that. A customer scans the QR at the counter and the app takes on that salon's name, logo and colours. They book a stylist and a time, top up a wallet that works only at that salon, and get a reminder when the next visit is due. Owners and staff use the same app to run the day: bookings, walk-ins, payments, customers and a dashboard. We designed and built all of it, from the Flutter app and backend to the owner panel and the website where salons sign up. The screens shown here use a sample salon.",
+    highlights: [
+      "One Flutter app that rebrands itself for every salon, in English, Hindi and Hinglish.",
+      "Four-step booking with stylists, add-ons and free time slots, plus a prepaid wallet with bonuses and UPI payments.",
+      "Owner and staff tools for the day's bookings, walk-ins, service reminders and refer-and-earn rewards.",
+    ],
+    liveUrl: "https://craysalon.app/",
+    image: img("cray-salon", 1904, 908),
     featured: true,
   },
   {
@@ -301,6 +325,7 @@ export const projects: Project[] = [
   {
     slug: "clienter",
     title: "Clienter",
+    ownProduct: true,
     year: 2025,
     country: "global",
     location: "Worldwide",
@@ -427,6 +452,7 @@ export const projects: Project[] = [
   {
     slug: "u-rise",
     title: "U Rise",
+    ownProduct: true,
     year: 2024,
     country: "global",
     location: "Worldwide",
@@ -480,6 +506,14 @@ export const projects: Project[] = [
   },
 ];
 
+/** What the project is, for image alt text: "MAYUR platform", "Cray Salon app". */
+export const projectNoun = (p: Project) =>
+  p.type === "Mobile app" ? "app" : p.type === "Web platform" ? "platform" : "website";
+
+/** One-line caption: who it was made for. */
+export const projectCaption = (p: Project) =>
+  p.ownProduct ? `${p.type}, a Crayora product` : `${p.type} for a client in ${p.location}`;
+
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
 
 export const projectsByCountry = (code: CountryCode) => projects.filter((p) => p.country === code);
@@ -490,8 +524,9 @@ const featuredOrder = [
   "lemon-studio-dxb",
   "mayur",
   "peckers-chicken",
-  "samantroy-academy",
+  "cray-salon",
   "coasis",
+  "samantroy-academy",
   "ssbwings",
   "reveil-fragrance",
 ];

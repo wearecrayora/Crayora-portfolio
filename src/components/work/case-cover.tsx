@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Skeleton } from "boneyard-js/react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { onIntroDone } from "@/lib/intro";
-import type { Project } from "@/data/projects";
+import { projectNoun, type Project } from "@/data/projects";
 
 /**
  * Full-bleed cover. Skeleton while the screenshot loads, then an upward clip
@@ -52,7 +52,7 @@ export function CaseCover({ project }: { project: Project }) {
     >
       <Image
         src={project.image.src}
-        alt={`${project.title} website designed and built by Crayora`}
+        alt={`${project.title} ${projectNoun(project)} designed and built by Crayora`}
         fill
         priority
         sizes="(min-width: 1440px) 1344px, 100vw"

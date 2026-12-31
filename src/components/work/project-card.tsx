@@ -4,17 +4,17 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Skeleton } from "boneyard-js/react";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import type { Project } from "@/data/projects";
+import { projectNoun, type Project } from "@/data/projects";
 import { countryByCode } from "@/data/countries";
 import { TransitionLink } from "@/components/ui/transition-link";
 
-type Props = { project: Project; priority?: boolean };
+type Props = { project: Project; priority?: boolean; /** Card spans the full page width instead of half. */ wide?: boolean };
 
 /**
  * Work card. boneyard shows a skeleton snapshotted from this exact card until
  * the screenshot has loaded, then cross-fades to the real thing.
  */
-export function ProjectCard({ project, priority }: Props) {
+export function ProjectCard({ project, priority, wide }: Props) {
   const [loaded, setLoaded] = useState(false);
   const country = countryByCode[project.country];
 
@@ -33,10 +33,10 @@ export function ProjectCard({ project, priority }: Props) {
       >
         <Image
           src={project.image.src}
-          alt={`${project.title} website by Crayora`}
+          alt={`${project.title} ${projectNoun(project)} by Crayora`}
           fill
           priority={priority}
-          sizes="(min-width: 768px) 50vw, 100vw"
+          sizes={wide ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
           onLoad={() => setLoaded(true)}
           className="object-cover"
         />

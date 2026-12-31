@@ -1,5 +1,5 @@
 import { renderOg } from "@/lib/og";
-import { projectBySlug, projects } from "@/data/projects";
+import { projectBySlug, projectCaption, projects } from "@/data/projects";
 import { countryByCode } from "@/data/countries";
 
 export const alt = "Crayora case study";
@@ -17,7 +17,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return renderOg({
     eyebrow: country.code === "global" ? "Case study, global" : `Case study, ${country.short}`,
     title: project.title,
-    subtitle: `${project.type} for a client in ${project.location}`,
+    subtitle: projectCaption(project),
     screenshot: { slug: project.slug, width: project.image.width, height: project.image.height },
   });
 }

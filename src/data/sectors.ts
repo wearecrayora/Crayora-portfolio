@@ -56,7 +56,7 @@ export const sectors: Sector[] = [
   { name: "Fashion & handloom", line: "Lookbooks, collection drops and Instagram that moves stock.", icon: "fashion", photo: "Woman in a purple silk saree", proof: "Handloom Garden" },
   { name: "Automobile dealers", line: "Showroom sites and offer reels that bring riders in for test drives.", icon: "automobile", photo: "Red motorcycle in a showroom", proof: "Lakshmi TVS" },
   { name: "Interior designers", line: "Full-bleed portfolios that let the rooms do the selling.", icon: "interiors", photo: "Bright designer living room", proof: "Hayat Interiors" },
-  { name: "Salons & beauty", line: "Service menus, booking and transformation content.", icon: "beauty", photo: "Facial treatment at a beauty salon", proof: "Vyra Herbals" },
+  { name: "Salons & beauty", line: "Branded booking apps, service menus and transformation content.", icon: "beauty", photo: "Facial treatment at a beauty salon", proof: "Cray Salon" },
   { name: "Gyms & fitness", line: "Membership plans, class schedules and member stories.", icon: "fitness", photo: "Athlete lifting a barbell" },
   { name: "Jewellery stores", line: "Macro-detail catalogues and gold-rate aware storefronts.", icon: "jewellery", photo: "Gold bangles on a mirror" },
   { name: "Agriculture & agritech", line: "Marketplaces that connect farmers, sellers and machinery.", icon: "agriculture", photo: "Tractor working a field", proof: "DealsOfAgro" },

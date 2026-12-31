@@ -23,6 +23,7 @@ type LogoInfo = { file: string; tone?: "light" | "dark"; round?: boolean };
 const webLogos: Record<string, LogoInfo> = {
   "madhaav-aesthetic": { file: "web-madhaav-aesthetic.webp" },
   mayur: { file: "web-mayur.webp" },
+  "cray-salon": { file: "web-cray-salon.webp" },
   "samantroy-academy": { file: "web-samantroy-academy.webp" },
   ssbwings: { file: "web-ssbwings.webp", tone: "dark" },
   "bcr-traders": { file: "web-bcr-traders.webp" },

@@ -149,6 +149,7 @@ export const services: Service[] = [
       "cross-platform mobile app development for startups",
       "e-commerce mobile app development in India",
       "food delivery app development cost in India",
+      "salon booking app development",
       "app development company for small businesses",
       "Play Store and App Store app launch services",
     ],
@@ -204,6 +205,7 @@ export const services: Service[] = [
         a: "Yes. Maintenance covers operating system updates, bug fixes, performance monitoring and new features.",
       },
     ],
+    projectTypes: ["Mobile app"],
   },
   {
     key: "social",
